@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LegalEase Services — Professional Court Reporting & Legal Services" />
+  <title>FAQ Chatbot Demo</title>
+  <link rel="stylesheet" href="chatbot.css" />
+  <style>
+    /* Demo landing page styles */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e40af;
+    }
+    .nav-logo svg { flex-shrink: 0; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #1e40af; }
+    .nav-cta {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #1d4ed8; }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 48px;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-content { max-width: 560px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-badge span { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; display: inline-block; }
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: normal; color: #2563eb; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: #2563eb;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: 2px solid #2563eb;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    .hero-visual {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+      border-radius: 24px;
+      width: 420px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 260px; height: 260px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .hero-visual-text {
+      text-align: center;
+      color: #fff;
+      z-index: 1;
+    }
+    .hero-visual-text .big-num {
+      font-size: 3.5rem;
+      font-weight: 800;
+      display: block;
+    }
+    .hero-visual-text p {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+
+    /* STATS */
+    .stats {
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 40px 48px;
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-size: 2rem; font-weight: 800; color: #1e40af; }
+    .stat span { font-size: 0.875rem; color: #64748b; }
+
+    /* SERVICES */
+    .services {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 48px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: #eff6ff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: #2563eb;
+    }
+    .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+    .service-card p { font-size: 0.875rem; color: #64748b; line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 32px 48px;
+      font-size: 0.875rem;
+    }
+    footer strong { color: #e2e8f0; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; padding: 40px 20px; text-align: center; }
+      h1 { font-size: 2.2rem; }
+      .hero-visual { width: 100%; max-width: 380px; }
+      .hero-actions { justify-content: center; }
+      .stats { padding: 32px 20px; }
+      .services { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="8" fill="#2563eb"/>
+        <path d="M7 9h14M7 14h10M7 19h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      LegalEase Services
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Coverage Areas</a></li>
+      <li><a href="#">Rates</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Get a Quote</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span></span>
+        Available 24 / 7
+      </div>
+      <h1>Certified Court Reporting for <em>Every</em> Proceeding</h1>
+      <p class="hero-sub">
+        LegalEase Services delivers accurate, on-time transcripts for depositions, arbitrations,
+        EUOs, and video conferences. Trusted by law firms nationwide.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary">Schedule a Deposition</button>
+        <button class="btn-secondary">View Rates</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-text">
+        <span class="big-num">98.9%</span>
+        <p>Transcript Accuracy Rate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat"><strong>15,000+</strong><span>Depositions Completed</span></div>
+      <div class="stat"><strong>48 States</strong><span>Coverage Nationwide</span></div>
+      <div class="stat"><strong>24h</strong><span>Rush Turnaround Available</span></div>
+      <div class="stat"><strong>500+</strong><span>Law Firms Served</span></div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="services">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Comprehensive Legal Reporting Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M9 12h6M9 16h4M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Deposition Reporting</h3>
+        <p>Certified reporters available nationwide for plaintiff, defense, and multi-party depositions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Arbitration Services</h3>
+        <p>Experienced reporters for AAA, JAMS, and private arbitration proceedings of any size.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.869v6.262a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Video Depositions</h3>
+        <p>HD video recording and remote deposition support via Zoom, Teams, or our secure platform.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>EUO Services</h3>
+        <p>Examinations Under Oath for insurance defense with rapid transcript delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 <strong>LegalEase Services</strong>. All rights reserved. &nbsp;&bull;&nbsp; This is a demo page for the FAQ Chatbot widget.</p>
+  </footer>
+
+  <!-- Chatbot -->
+  <script src="config.js"></script>
+  <script src="chatbot.js"></script>
+
+</body>
+</html>
